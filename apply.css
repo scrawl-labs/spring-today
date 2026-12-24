@@ -33,3 +33,5 @@
 .trap{position:absolute;left:-9999px}
 #ask{width:min(400px,100% - 40px);margin:auto;border:0;border-radius:20px;padding:28px 24px 24px;color:inherit}#ask::backdrop{background:#0a0d1880}#ask h2{font-size:22px;margin-bottom:8px}#ask .nav{margin-top:24px}#err{color:var(--red);font-size:14px;margin-top:10px}#err:empty{display:none}
 @media(max-width:480px){.ap h1{font-size:30px}.ap main{padding-top:36px}}
+.nav.one{grid-template-columns:1fr;margin-top:28px}.no{margin-top:28px;border:0}.no summary{padding:8px 0!important;font-size:15px;color:var(--mid)}.no p{font-size:15px;padding:4px 0 0}#start>p+p,#num>p+p,#bad p{margin-top:10px}
+#to{color:var(--ink);overflow-wrap:anywhere}

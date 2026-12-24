@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>회사 확인 | 오늘부터 봄</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/icon.png?v=2" sizes="96x96" type="image/png"><link rel="icon" href="img/icon.svg?v=2" type="image/svg+xml"><link rel="apple-touch-icon" href="img/icon-home.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Diphylleia&display=swap">
+<link rel="preload" href="font/pretendard-a.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="font.css?v=3">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="apply.css">
+</head><body class="ap">
+<main>
+  <a class="logo" href="index.html">오늘부터 봄</a>
+  <form id="start" novalidate>
+    <h1>소개 전에<br>회사를 확인할게요</h1>
+    <p>회사 메일로 인증번호를 보내드려요. 1분이면 끝나요.</p>
+    <p>회사 이름은 상대에게 알리지 않아요. 메일에도 소개팅 이야기는 적지 않아요.</p>
+    <fieldset class="q"><legend class="t">[필수] 회사 메일 확인 동의</legend>
+      <dl class="terms"><dt>목적</dt><dd>직장 확인</dd><dt>항목</dt><dd>회사 메일 주소</dd><dt>보관</dt><dd>신청서에는 @ 뒤의 회사 주소만 남겨요. 인증번호를 보낸 메일까지 신청일부터 6개월 안에 지워요.</dd><dt>거부할 권리</dt><dd>동의하지 않을 수 있어요. 그때는 아래 ‘회사 메일이 없어요’를 봐주세요.</dd></dl>
+      <label class="agree"><input type="checkbox" id="ok">동의해요</label></fieldset>
+    <div class="q"><label class="t" for="mail">회사 메일</label><p class="help">gmail, naver 같은 개인 메일은 쓸 수 없어요.</p>
+      <input type="text" inputmode="email" id="mail" autocomplete="email" autocapitalize="off" spellcheck="false" maxlength="120" placeholder="예: name@company.com" aria-describedby="e1"><p class="e" id="e1" role="alert"></p></div>
+    <div class="nav one"><button type="submit" id="send">인증번호 받기</button></div>
+    <details class="no"><summary>회사 메일이 없어요</summary><p>카카오톡으로 명함이나 사원증 사진을 한 장 보내주세요. 이름과 회사만 보이게 하고 나머지는 가려주세요. 확인하고 바로 지울게요.</p></details>
+  </form>
+  <form id="num" novalidate hidden>
+    <h1 tabindex="-1">인증번호를<br>적어주세요</h1>
+    <p>아래 주소로 보냈어요. 10분 안에 적어주세요.<br><b id="to"></b></p>
+    <p>제목은 ‘인증번호 안내’예요. 보이지 않으면 스팸함도 확인해주세요.</p>
+    <div class="q"><label class="t" for="code">숫자 6자리</label>
+      <input type="text" inputmode="numeric" id="code" autocomplete="one-time-code" maxlength="6" aria-describedby="e2"><p class="e" id="e2" role="alert"></p></div>
+    <div class="nav"><button type="button" id="back">메일 다시 쓰기</button><button type="submit" id="check">확인</button></div>
+  </form>
+  <section id="done" hidden><h1 tabindex="-1">확인됐어요</h1><p>고마워요. 이제 카카오톡으로 돌아가시면 돼요.</p><p id="fake" hidden>미리보기 화면이라 실제로 메일이 가지는 않았어요.</p></section>
+  <section id="bad" hidden><h1>링크를 다시<br>확인해주세요</h1><p>카카오톡으로 받은 링크를 끝까지 그대로 열어주세요.</p></section>
+</main>
+<script src="config.js"></script><script src="verify.js"></script></body></html>
