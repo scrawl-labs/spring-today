@@ -29,6 +29,9 @@ const draw = () => {
   queued = false;
   const y = scrollY;
   document.querySelector('header').classList.toggle('away', y > 120 && y > last); last = y;
+  // 첫 화면 버튼이 사라진 뒤부터 마지막 신청 버튼이 보이기 전까지 따라다님
+  const main = $('cta').querySelector('.btn').getBoundingClientRect(), how = $('how').getBoundingClientRect();
+  $('float').classList.toggle('on', (still ? main.bottom < 0 : prog($('hero')) > .16) && document.querySelector('.end').getBoundingClientRect().top > innerHeight*.6 && !(innerWidth <= 800 && how.top < innerHeight*.5 && how.bottom > innerHeight*.6));
   if (still) return;
   // 1. 사진: 카드 → 전체 화면 → 다시 카드
   const p = prog($('hero')), s = $('shot').style, img = $('shot').querySelector('img'), t = $('t2').style, W = innerWidth, H = innerHeight, head = $('head'), cta = $('cta'), [l,r] = head.children, out = part(p,.02,.16);
