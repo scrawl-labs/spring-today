@@ -26,7 +26,7 @@ h1,h2{letter-spacing:-.035em}
 @media(min-aspect-ratio:3/2){.move .head{position:absolute;inset:0;padding:0;font-size:min(3.3vw,64px)}.move .head span{position:absolute;top:var(--y);white-space:nowrap}.move .head span:first-child{right:var(--x)}.move .head span:last-child{left:var(--x)}}
 .move .act{position:absolute;inset:0 0 auto}@media(max-aspect-ratio:3/2){.act{padding:24px 12px 0}}
 @media(max-aspect-ratio:3/2){.shot{height:min(78.1vw,60vh)}.move .hero{height:200vh}.move .shot{inset:0 0 auto;height:min(78.1vw,60vh);clip-path:none;transform-origin:top}.move .t2{inset:auto 24px;color:var(--ink)}.move .t2 p{color:var(--mid)}}
-.rule{padding:clamp(90px,12vw,170px) 0}.rule .w{display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
+.rule{padding:clamp(90px,12vw,170px) 0 0}.rule .w{display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
 .rule dl{border-top:2px solid var(--ink)}.rule dt{font-size:22px;font-weight:700;padding-top:26px}.rule dd{margin:6px 0 0;padding-bottom:26px;border-bottom:1px solid var(--line);color:var(--mid);font-size:17px}
 
 .note{background:var(--gray);padding:clamp(80px,10vw,140px) 0}.note .w{display:grid;grid-template-columns:1fr 1.15fr;gap:56px;align-items:center}.note h2{margin-bottom:18px}.note .w>div>p{font-size:17px}
