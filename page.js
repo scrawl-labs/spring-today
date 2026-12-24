@@ -2,7 +2,8 @@
 const $ = i => document.getElementById(i), $$ = s => [...document.querySelectorAll(s)];
 let timer;
 $$('[data-apply]').forEach(a => {
-  if (window.FORM_URL) { a.href = window.FORM_URL; a.target = '_blank'; a.rel = 'noopener'; }
+  if (window.API_URL || window.PREVIEW) a.href = 'apply.html';
+  else if (window.FORM_URL) { a.href = window.FORM_URL; a.target = '_blank'; a.rel = 'noopener'; }
   else a.addEventListener('click', e => { e.preventDefault(); $('msg').textContent = '신청서를 준비하고 있습니다'; clearTimeout(timer); timer = setTimeout(() => $('msg').textContent = '', 2500); });
 });
 

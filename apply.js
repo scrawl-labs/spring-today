@@ -1,0 +1,111 @@
+{
+const $ = i => document.getElementById(i), STEPS = window.STEPS, KEY = 'bom-apply', Y0 = 1985, Y1 = 2004;
+const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
+const uid = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2,'0')).join('');
+let saved = null; try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
+const S = Object.assign({ id: uid(), at: Date.now(), step: 0, a: {} }, saved), pics = [];
+const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const set = (k, v) => { S.a[k] = v; save(); };
+const boxes = []; let n = 0;
+
+// 질문 그리기
+const field = q => {
+  const id = 'q' + n++, k = q.t, group = ['one','many','scale','photo','years','agree'].includes(q.type);
+  const err = el('p', { className: 'e', id: id + 'e' }), help = q.help && el('p', { className: 'help', id: id + 'h', textContent: q.help });
+  const chip = q.req && !k.startsWith('[') ? el('span', { className: 'chip', textContent: '필수' }) : null;
+  const box = el(group ? 'fieldset' : 'div', { className: 'q' });
+  const title = el(group ? 'legend' : 'label', { className: 't' }, k + ' ', chip); if (!group) title.htmlFor = id;
+  box.append(title); if (help) box.append(help);
+  const desc = c => { c.setAttribute('aria-describedby', [help && help.id, err.id].filter(Boolean).join(' ')); return c; };
+  const clear = () => { err.textContent = ''; box.classList.remove('bad'); };
+  const pick = (type, o, on, go) => { const i = desc(el('input', { type, name: id, value: o, checked: on })); i.onchange = () => { clear(); go(i); }; return i; };
+  const years = (key, label) => { const s = desc(el('select', { ariaLabel: label }, el('option', { value: '', textContent: '선택' }))); for (let y = Y1; y >= Y0; y--) s.append(el('option', { value: y, textContent: y + '년' })); s.value = S.a[key] || ''; s.onchange = () => { clear(); set(key, s.value); }; return s; };
+
+  if (q.type === 'text' || q.type === 'phone' || q.type === 'height') {
+    const i = desc(el('input', { id, type: q.type === 'phone' ? 'tel' : 'text', placeholder: q.ph || '', autocomplete: q.type === 'phone' ? 'tel-national' : q.ac || 'off', maxLength: q.max || 100, value: S.a[k] || '' }));
+    if (q.type === 'height') { i.inputMode = 'numeric'; i.maxLength = 3; }
+    i.oninput = () => { clear(); if (q.type === 'phone') { const d = i.value.replace(/\D/g,'').slice(0,11); if (i.selectionStart === i.value.length) i.value = d.length > 7 ? d.slice(0,3)+'-'+d.slice(3,-4)+'-'+d.slice(-4) : d.length > 3 ? d.slice(0,3)+'-'+d.slice(3) : d; } set(k, i.value); };
+    box.append(q.type === 'height' ? el('div', { className: 'unit' }, i, el('span', { textContent: 'cm' })) : i);
+  } else if (q.type === 'long') {
+    const i = desc(el('textarea', { id, maxLength: 1000, value: S.a[k] || '' })); i.oninput = () => { clear(); set(k, i.value); }; box.append(i);
+  } else if (q.type === 'year') { const s = years(k, k); s.id = id; s.ariaLabel = null; box.append(s);
+  } else if (q.type === 'years') { box.append(el('div', { className: 'two' }, years(q.keys[0], '부터'), el('span', { textContent: '~' }), years(q.keys[1], '까지')));
+  } else if (q.type === 'agree') {
+    if (q.terms) box.append(el('dl', { className: 'terms' }, ...q.terms.flatMap(([a, b]) => [a ? el('dt', { textContent: a }) : null, el('dd', { textContent: b })]).filter(Boolean)));
+    const v = q.label || '동의해요'; box.append(el('label', { className: 'agree' }, pick('checkbox', v, !!S.a[k], i => set(k, i.checked ? v : '')), v));
+  } else if (q.type === 'one') { box.append(el('div', { className: 'opts' }, ...q.opt.map(o => el('label', {}, pick('radio', o, S.a[k] === o, () => set(k, o)), o))));
+  } else if (q.type === 'many') {
+    const all = q.opt.map(o => pick('checkbox', o, (S.a[k] || []).includes(o), i => {
+      if (i.checked && q.none) all.forEach(x => { if (x !== i && (i.value === q.none || x.value === q.none)) x.checked = false; });
+      if (all.filter(x => x.checked).length > q.most) { i.checked = false; err.textContent = q.most + '개까지만 고를 수 있어요.'; }
+      set(k, all.filter(x => x.checked).map(x => x.value));
+    }));
+    box.append(el('div', { className: 'opts' }, ...all.map(i => el('label', {}, i, i.value))));
+  } else if (q.type === 'scale') {
+    box.append(el('div', { className: 'scale' }, ...[1,2,3,4,5].map(v => { const i = pick('radio', v, S.a[k] === v, () => set(k, v)); if (v === 1 || v === 5) i.ariaLabel = v + ', ' + q.ends[v === 1 ? 0 : 1]; return el('label', {}, el('b', { textContent: v }), i); })),
+      el('div', { className: 'ends' }, ...q.ends.map(t => el('span', { textContent: t }))));
+  } else if (q.type === 'photo') {
+    const i = desc(el('input', { type: 'file', accept: 'image/*', multiple: true })), list = el('ul', { className: 'pics' }), note = el('small'), drop = el('label', { className: 'drop' }, '사진 고르기', note, i);
+    const draw = () => { note.textContent = `${pics.length}/2장`; i.disabled = pics.length > 1; drop.classList.toggle('full', i.disabled);
+      list.replaceChildren(...pics.map((p, x) => el('li', {}, el('img', { src: p, alt: `고른 사진 ${x+1}` }), el('button', { type: 'button', textContent: '×', ariaLabel: `사진 ${x+1} 빼기`, onclick: () => { pics.splice(x,1); draw(); i.focus(); } })))); };
+    const add = async files => { clear(); for (const f of files) { if (pics.length > 1) { err.textContent = '사진은 2장까지 올릴 수 있어요.'; break; } note.textContent = '사진을 준비하고 있어요'; try { const p = await shrink(f); if (pics.length < 2) pics.push(p); } catch { err.textContent = '이 파일은 열 수 없어요. JPG나 PNG 사진으로 다시 골라주세요.'; } } draw(); };
+    i.onchange = async () => { const f = [...i.files]; i.value = ''; await add(f); };
+    drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over');
+    drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); add([...e.dataTransfer.files]); };
+    draw(); box.append(drop, list);
+  }
+  box.append(err);
+  const check = () => {
+    const v = S.a[k], text = typeof v === 'string' ? v.trim() : v; let m = '';
+    if (q.type === 'photo') m = pics.length ? '' : '사진을 1장 이상 올려주세요.';
+    else if (q.type === 'years') { const [a, b] = q.keys.map(x => +S.a[x]); m = !a || !b ? '두 칸을 모두 골라주세요.' : a > b ? '앞 칸이 더 이른 해가 되도록 골라주세요.' : ''; }
+    else if (q.req && (!text || !String(text).length)) m = q.type === 'agree' ? '확인하고 체크해주세요.' : ['one','many','scale','year'].includes(q.type) ? '하나를 골라주세요.' : '내용을 적어주세요.';
+    else if (q.type === 'phone' && !/^01\d-\d{3,4}-\d{4}$/.test(text)) m = '번호를 다시 확인해주세요. 예: 010-1234-5678';
+    else if (q.type === 'height' && !(+text >= 130 && +text <= 220)) m = '숫자로 적어주세요. 예: 172';
+    err.textContent = m; box.classList.toggle('bad', !!m); return !m;
+  };
+  boxes.push({ box, check }); return { box, check };
+};
+
+// 사진은 긴 쪽 1600px JPG로 다시 그려서 촬영 위치 같은 정보를 없앰
+const shrink = async file => {
+  const url = URL.createObjectURL(file), img = new Image();
+  try { img.src = url; await img.decode(); const r = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight)), c = el('canvas', { width: Math.round(img.naturalWidth*r), height: Math.round(img.naturalHeight*r) }), x = c.getContext('2d');
+    x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); const d = c.toDataURL('image/jpeg', .85); if (!d.startsWith('data:image/jpeg')) throw 0; return d;
+  } finally { URL.revokeObjectURL(url); }
+};
+
+const pages = STEPS.map((s, i) => {
+  const h = el('h2', { textContent: s.title, tabIndex: -1 }), fs = s.items.map(field);
+  const sec = el('section', { hidden: true }, el('div', { className: 'step-h' }, el('div', { className: 'count' }, el('span', { textContent: `${i+1} / ${STEPS.length}` })), h, s.desc ? el('p', { textContent: s.desc }) : null), ...fs.map(f => f.box));
+  $('steps').append(sec); return { sec, h, fs };
+});
+const show = (i, focus) => {
+  S.step = i; save(); pages.forEach((p, x) => p.sec.hidden = x !== i); $('intro').hidden = i > 0; $('prev').hidden = !i;
+  $('next').textContent = i === STEPS.length-1 ? '제출하기' : '다음';
+  const p = Math.round((i+1) / STEPS.length * 100), bar = document.querySelector('.bar'); bar.firstElementChild.style.width = p + '%'; bar.setAttribute('aria-valuenow', p);
+  if (focus) { scrollTo({ top: 0, behavior: 'instant' }); pages[i].h.focus({ preventScroll: true }); }
+};
+const push = i => { try { history.pushState({ i }, ''); } catch {} };
+const valid = i => { const bad = pages[i].fs.filter(f => !f.check()); if (bad[0]) { const t = bad[0].box.querySelector('input,select,textarea'); bad[0].box.scrollIntoView({ block: 'center', behavior: 'smooth' }); t.focus({ preventScroll: true }); } return !bad.length; };
+let sending = false, finished = false;
+addEventListener('popstate', e => { if (finished || sending) return; if ($('ask').open) $('ask').close(); show(Math.min(e.state?.i ?? 0, STEPS.length-1), true); });
+$('prev').onclick = () => { push(S.step-1); show(S.step-1, true); };
+$('form').onsubmit = e => { e.preventDefault(); if (!valid(S.step)) return;
+  if (S.step < STEPS.length-1) { push(S.step+1); return show(S.step+1, true); }
+  const miss = pages.findIndex(p => p.fs.some(f => !f.check())); if (miss >= 0) { show(miss, true); return void valid(miss); }
+  $('err').textContent = ''; $('ask').showModal(); };
+$('no').onclick = () => $('ask').close();
+$('ask').oncancel = e => { if (sending) e.preventDefault(); };
+const finish = fake => { finished = true; try { sessionStorage.removeItem(KEY); } catch {} $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; document.querySelector('.bar i').style.width = '100%'; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
+$('yes').onclick = async () => {
+  if (sending) return; if (!window.API_URL) return finish(true);
+  sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = '';
+  try {
+    const r = await fetch(window.API_URL, { method: 'POST', signal: AbortSignal.timeout(90000), body: JSON.stringify({ id: S.id, sec: Math.round((Date.now()-S.at)/1000), site: $('form').website.value, consent: window.CONSENT_VERSION, answers: S.a, photos: pics.map(p => p.split(',')[1]) }) });
+    const d = await r.json(); if (!d.ok) throw new Error(d.message || ''); finish(false);
+  } catch (e) { $('err').textContent = e.message && /[가-힣]/.test(e.message) ? e.message : '전송이 끝나지 않았어요. 인터넷 연결을 확인하고 다시 눌러주세요. 쓴 내용은 그대로 있어요.'; }
+  finally { sending = false; $('yes').disabled = $('no').disabled = false; $('yes').textContent = '제출'; }
+};
+S.step = Math.min(S.step, STEPS.length-1); try { history.replaceState({ i: S.step }, ''); } catch {} show(S.step);
+}
