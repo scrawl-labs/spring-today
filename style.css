@@ -47,18 +47,17 @@ h1,h2{letter-spacing:-.035em}
 .phone{position:relative;width:300px;height:610px;border-radius:50px;background:#fff;border:9px solid #17191d;box-shadow:0 0 0 2px #a9adb5,0 40px 70px -10px #1f3f6838;overflow:hidden}
 .st{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:14px;font-weight:700}.st i{width:24px;height:11px;border-radius:3px;background:var(--ink)}
 .scr{position:absolute;inset:48px 0 0;padding:18px 20px 20px;opacity:0;transform:translateY(22px);transition:opacity .35s,transform .45s;display:flex;flex-direction:column}.scr.on{opacity:1;transform:none}
-.scr h3{font-size:22px;line-height:1.38;margin-bottom:18px}.scr img{height:206px;border-radius:14px;margin-bottom:14px}.scr small{font-size:14px;color:var(--mid)}
-.scr .logo{font-size:17px;margin-bottom:12px}.scr .count{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:11px;font-weight:600;color:var(--pt)}.scr .count::before,.scr .count::after{content:"";flex:1;height:1px;background:var(--line)}.scr .count span{background:#e6ecf4;border-radius:6px;padding:2px 9px}
-.scr h3{font-size:19px;margin-bottom:8px}.scr .big{font-size:23px;margin:22px 0 8px}.scr p{font-size:14px;line-height:1.55}.scr label{font-size:14px;font-weight:600;margin-top:16px}
-.in{margin-top:7px;padding:9px 13px;border:1px solid #aeb3bc;border-radius:10px;font-size:14px}
-.os{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:12px}.o{display:flex;align-items:center;gap:8px;font-style:normal;font-size:14px}.o::before{content:"";box-sizing:border-box;flex:none;width:20px;height:20px;border:1px solid #aeb3bc;border-radius:50%}.o.on::before{border:6px solid var(--pt)}
-.nv{display:flex;gap:8px;margin-top:auto}.nv b{flex:1;padding:11px;border:1px solid #aeb3bc;border-radius:12px;text-align:center;font-size:15px;font-weight:600}.nv b:last-child{background:var(--btn);border-color:var(--btn);color:#fff}
-.chat h3 small{margin-left:8px;font-weight:500;font-size:13px}.scr.chat h3{margin-bottom:14px}.scr.chat img{width:78%;height:190px;margin-bottom:10px}
-.nv.hm{margin-top:22px}.nv.hm b{flex:none;padding:11px 24px;background:#fff;border-color:#aeb3bc;color:inherit}.scr p+p{margin-top:8px}.scr.chat p+p{margin-top:0}
-.scr dl{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--gray);font-size:14px}.scr dt{font-weight:600}.scr dd{margin:4px 0 0;color:#4d535c}.chat dl{margin:0 0 10px}
-.chat p{align-self:flex-start;background:var(--gray);color:var(--ink);border-radius:20px 20px 20px 5px;padding:11px 15px;margin-bottom:10px;max-width:88%;font-size:15px;line-height:1.45}.chat .me{align-self:flex-end;background:var(--pt);color:#fff;border-radius:20px 20px 5px}
-/* 폰 속 글씨 1.3배 */
-.scr{padding:12px 20px 20px}.scr>*{zoom:1.3}.scr p,.scr dl,.o,.in{font-weight:500!important;color:#30353d!important}.scr .me{color:#fff!important}.scr .in{border-width:1.2px!important}.scr.chat img{width:88%;height:165px}.nv{margin-top:auto}.scr .big{margin-top:14px}.o{gap:6px}.o::before{width:17px;height:17px}.os{gap:14px 4px}.scr .logo{margin-bottom:8px}.nv b{padding:9px}
+/* 신청 폼 화면: 실제 신청서(apply.css)의 폰 화면을 0.84배로 줄인 것. 신청서를 바꾸면 여기도 맞출 것 */
+.real{zoom:.84;inset:56px 0 0;padding:28px 20px 0}.pb{position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--pt) 43%,var(--gray) 43%)}.fin .pb{background:var(--pt)}
+.real .logo{font-size:25px}.real .count{display:flex;align-items:center;gap:16px;margin:38px 0 18px;font-size:13px;font-weight:600;color:var(--pt)}.real .count::before,.real .count::after{content:"";flex:1;height:1px;background:var(--line)}.real .count span{background:#e6ecf4;border-radius:7px;padding:3px 10px}.real h3{font-size:24px;line-height:1.35;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.real label{margin-top:24px;font-size:17px;font-weight:600;line-height:1.5}.must{font-size:12px;font-style:normal;font-weight:500;color:var(--mid);background:var(--gray);border-radius:99px;padding:2px 9px;vertical-align:2px}
+.real p{font-size:14px;margin-top:4px;line-height:1.6}.in{flex:none;margin-top:12px;padding:0 15px;font-size:16px;line-height:48px;border:1px solid #aeb3bc;border-radius:10px}
+.os{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}.o{display:flex;align-items:center;gap:10px;min-height:44px;font-style:normal;font-size:16px}.o::before{content:"";box-sizing:border-box;flex:none;width:24px;height:24px;border:1px solid #aeb3bc;border-radius:50%}.o.on::before{border:7px solid var(--pt)}
+.fin h3{font-size:31px;border:0;padding:0;margin:44px 0 16px}.fin p{font-size:16px;margin:0}.fin p+p{margin-top:10px}.hm{align-self:flex-start;margin-top:36px;padding:0 28px;line-height:50px;font-weight:600;border:1px solid #aeb3bc;border-radius:12px}
+/* 카카오톡 화면 */
+.chat h3{font-size:25px;line-height:1.38;margin-bottom:18px}.chat h3 small{margin-left:10px;font-weight:500;font-size:17px;color:var(--mid)}.chat img{width:88%;height:215px;border-radius:18px;margin-bottom:13px}
+.chat p{align-self:flex-start;max-width:88%;margin-bottom:13px;padding:14px 20px;font-size:18px;line-height:1.55;font-weight:500;background:var(--gray);color:#30353d;border-radius:26px 26px 26px 6px}.chat .me{align-self:flex-end;background:var(--pt);color:#fff;border-radius:26px 26px 6px}
+.chat dl{margin:0 0 13px;padding:18px 21px;border-radius:16px;background:var(--gray);font-size:18px;font-weight:500}.chat dt{font-weight:600}.chat dd{margin:5px 0 0;color:#30353d}
 img[src*=person]{object-position:42% 50%}.man{object-position:6% 50%}.pair{object-position:69% 50%}
 /* 4 */
 .week{padding:clamp(90px,12vw,170px) 0}.week h2{margin-bottom:12px}
