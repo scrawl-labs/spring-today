@@ -24,7 +24,7 @@
   <form id="num" novalidate hidden>
     <h1 tabindex="-1">인증번호를<br>적어주세요</h1>
     <p>아래 주소로 보냈어요. 10분 안에 적어주세요.<br><b id="to"></b></p>
-    <p>제목은 ‘인증번호 안내’예요. 보이지 않으면 스팸함도 확인해주세요.</p>
+    <p><b class="spam">스팸함으로 갈 수 있어요. 안 보이면 스팸함을 확인해주세요.</b><br>메일 제목은 ‘인증번호 안내’예요.</p>
     <div class="q"><label class="t" for="code">숫자 6자리</label>
       <input type="text" inputmode="numeric" id="code" autocomplete="one-time-code" maxlength="6" aria-describedby="e2"><p class="e" id="e2" role="alert"></p></div>
     <div class="nav"><button type="button" id="back">메일 다시 쓰기</button><button type="submit" id="check">확인</button></div>
