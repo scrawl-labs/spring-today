@@ -44,23 +44,9 @@ h1,h2{letter-spacing:-.035em}
 .step button{display:block;width:100%;border:0;background:none;text-align:left;padding:18px 0;font-size:20px;font-weight:700;color:#8d939d;cursor:pointer;transition:color .3s}.step.on button{color:var(--ink);padding-bottom:8px}
 .step>div{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .4s,visibility .4s}.step.on>div{grid-template-rows:1fr;visibility:visible}.step p{overflow:hidden}.step.on p{padding-bottom:22px}
 .stage{display:grid;place-items:center;position:relative;padding:30px 0}.stage::before{content:"";position:absolute;inset:14% -14%;background:radial-gradient(closest-side,#d5e1ef,#fff0);opacity:.75}
-/* 2배로 그려서 반으로 줄임: 기울여도 글자가 반듯하고 또렷함 */
-.phone{position:relative;width:300px;height:610px;border-radius:50px;background:#fff;border:9px solid #17191d;box-shadow:0 0 0 2px #a9adb5,7px 5px 0 2px #c9ccd3,40px 60px 70px #1f3f6838;zoom:2;margin:-152.5px -75px;transform:rotate(7deg) scale(.5);will-change:transform;overflow:hidden}
-.st{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:14px;font-weight:700}.st i{width:24px;height:11px;border-radius:3px;background:var(--ink)}
-.scr{position:absolute;inset:48px 0 0;padding:18px 20px 20px;opacity:0;transform:translateY(22px);transition:opacity .35s,transform .45s;display:flex;flex-direction:column}.scr.on{opacity:1;transform:none}
-.scr h3{font-size:22px;line-height:1.38;margin-bottom:18px}.scr img{height:206px;border-radius:14px;margin-bottom:14px}.scr small{font-size:14px;color:var(--mid)}
-.cta{margin-top:auto;background:var(--btn);color:#fff;border-radius:16px;text-align:center;font-weight:700;padding:14px}
-.row{display:flex;justify-content:space-between;padding:15px 16px;margin-bottom:8px;border-radius:16px;background:var(--gray)}.row em{font-style:normal;font-weight:700;color:var(--pt)}.row.off b{color:#7a808a;font-weight:500}
-.done{margin:auto;text-align:center;font-size:20px}.done svg{width:76px;display:block;margin:0 auto 14px}
-.scr .logo{font-size:17px;margin-bottom:12px}.scr .count{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:11px;font-weight:600;color:var(--pt)}.scr .count::before,.scr .count::after{content:"";flex:1;height:1px;background:var(--line)}.scr .count span{background:#e6ecf4;border-radius:6px;padding:2px 9px}
-.scr h3{font-size:19px;margin-bottom:8px}.scr .big{font-size:23px;margin:22px 0 8px}.scr p{font-size:14px;line-height:1.55}.scr label{font-size:14px;font-weight:600;margin-top:16px}
-.in{margin-top:7px;padding:9px 13px;border:1px solid #aeb3bc;border-radius:10px;font-size:14px}
-.os{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:12px}.o{display:flex;align-items:center;gap:8px;font-style:normal;font-size:14px}.o::before{content:"";box-sizing:border-box;flex:none;width:20px;height:20px;border:1px solid #aeb3bc;border-radius:50%}.o.on::before{border:6px solid var(--pt)}
-.nv{display:flex;gap:8px;margin-top:auto}.nv b{flex:1;padding:11px;border:1px solid #aeb3bc;border-radius:12px;text-align:center;font-size:15px;font-weight:600}.nv b:last-child{background:var(--btn);border-color:var(--btn);color:#fff}
-.chat h3 small{margin-left:8px;font-weight:500;font-size:13px}.scr.chat h3{margin-bottom:14px}.scr.chat img{width:78%;height:190px;margin-bottom:10px}
-.nv.hm{margin-top:22px}.nv.hm b{flex:none;padding:11px 24px;background:#fff;border-color:#aeb3bc;color:inherit}.scr p+p{margin-top:8px}.scr.chat p+p{margin-top:0}
-.scr dl{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--gray);font-size:14px}.scr dt{font-weight:600}.scr dd{margin:4px 0 0;color:#4d535c}.chat dl{margin:0 0 10px}
-.chat p{align-self:flex-start;background:var(--gray);color:var(--ink);border-radius:20px 20px 20px 5px;padding:11px 15px;margin-bottom:10px;max-width:88%;font-size:15px;line-height:1.45}.chat .me{align-self:flex-end;background:var(--pt);color:#fff;border-radius:20px 20px 5px}
+/* 폰 화면은 기울인 채로 미리 그린 그림: 어느 PC에서나 글씨가 똑같이 반듯함 */
+.phone{position:relative;width:300px;height:610px}.phone::before{content:"";position:absolute;inset:0;border-radius:50px;box-shadow:40px 60px 70px #1f3f6838;transform:rotate(7deg)}.phone img{position:absolute;left:-160px;top:-125px;width:620px;height:860px;max-width:none}
+.scr{opacity:0;transform:translateY(22px);transition:opacity .35s,transform .45s}.scr.on{opacity:1;transform:none}
 img[src*=person]{object-position:42% 50%}.man{object-position:6% 50%}.pair{object-position:69% 50%}
 /* 4 */
 .week{padding:clamp(90px,12vw,170px) 0}.week h2{margin-bottom:12px}
@@ -82,10 +68,10 @@ details{border-bottom:1px solid var(--line)}summary{list-style:none;display:flex
 nav{display:none}header{grid-template-columns:1fr auto}
 .end::before{background:linear-gradient(#0a0d1899,#0a0d1866 45%,#0a0d18d9)}
 .m{display:inline}.act p{margin-bottom:16px;font-size:16px}
-.how .w{grid-template-columns:minmax(0,1fr);gap:0;align-content:space-between;height:100%;padding:76px 0 20px}.how h2{font-size:26px;margin-bottom:0}.list{display:contents}#steps{order:3}.stage{padding:0}.phone{zoom:1.52}.in,.nv b,.o:not(.on)::before{border-width:1.4px}.move .step:not(.on){display:none}.move #steps{min-height:112px}.move .step.on button{font-size:20px}
+.how .w{grid-template-columns:minmax(0,1fr);gap:0;align-content:space-between;height:100%;padding:76px 0 20px}.how h2{font-size:26px;margin-bottom:0}.list{display:contents}#steps{order:3}.stage{padding:0}.phone{zoom:.76}.move .step:not(.on){display:none}.move #steps{min-height:112px}.move .step.on button{font-size:20px}
 .or h2{height:min(46vh,340px)}#gap{width:calc(12px + var(--g)*38vw)}
 .step{border:0!important}.step button{padding:4px 0;font-size:17px}.step.on button{padding-bottom:4px}.step.on p{padding-bottom:8px;font-size:15px}
 .tiles{grid-template-columns:1fr 1fr;gap:12px;margin-top:40px;padding-bottom:28px}.tiles>*{border-radius:26px;height:58vw}.tiles>:nth-child(odd){transform:none}.tiles>:nth-child(even){transform:translateY(28px)}.tile{padding:20px 18px}
 .faq .w,.rule .w,.note .w{grid-template-columns:minmax(0,1fr);gap:28px}}
-@media(max-width:800px) and (max-height:740px){.head{padding-top:14px;font-size:30px}.act{padding-top:18px}.act p{font-size:15px;margin-bottom:12px}.act small{margin-top:8px}.phone{zoom:1.06}}
+@media(max-width:800px) and (max-height:740px){.head{padding-top:14px;font-size:30px}.act{padding-top:18px}.act p{font-size:15px;margin-bottom:12px}.act small{margin-top:8px}.phone{zoom:.53}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
