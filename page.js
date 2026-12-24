@@ -36,14 +36,14 @@ const draw = () => {
     // 세로 화면: 사진이 화면 폭까지만 커지고, 문구는 사진 아래에 나타남
     const e = part(p,0,.45), sh = $('shot').offsetHeight, end = Math.max(64, (innerHeight - sh - 36 - $('t2').offsetHeight) / 2);
     s.clipPath = ''; img.style.transform = ''; s.setProperty('--d', 0);
-    s.transform = `translateY(${mix(h + (m?40:76), end, e)}px) scale(${mix((innerWidth-32)/innerWidth, 1, e)})`; s.borderRadius = mix(32,0,e) + 'px';
+    s.transform = `translateY(${mix(h + (m?36:60), end, e)}px) scale(${mix((innerWidth-32)/innerWidth, 1, e)})`; s.borderRadius = mix(32,0,e) + 'px';
     t.top = end + sh + 36 + 'px'; t.opacity = part(p,.22,.5); t.transform = `translateY(${mix(24,0,part(p,.22,.5))}px)`;
   } else {
-    const open = part(p,0,.3), shut = part(p,.72,1), top = mix(mix(h+76,0,open), innerHeight*.14, shut), side = mix(mix(24,0,open), innerWidth*.11, shut), bot = mix(0, innerHeight*.14, shut);
+    const open = part(p,0,.3), shut = part(p,.72,1), top = mix(mix(h+60,0,open), innerHeight*.14, shut), side = mix(mix(24,0,open), innerWidth*.11, shut), bot = mix(0, innerHeight*.14, shut);
     s.transform = s.borderRadius = t.top = '';
     s.clipPath = `inset(${top}px ${side}px ${bot}px round ${mix(mix(40,0,open),56,shut)}px)`;
     const ih = Math.max(innerHeight, innerWidth*.639); // 처음에는 두 사람이 카드 안에 보이도록 사진을 내림
-    img.style.transform = `translateY(${mix(Math.max(0, h + 104 - (innerHeight-ih)/2 - ih*.17),0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
+    img.style.transform = `translateY(${mix(Math.max(0, h + 88 - (innerHeight-ih)/2 - ih*.17),0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
     t.opacity = part(p,.4,.55); t.transform = `translateY(${mix(40,0,part(p,.4,.55))}px)`;
   }
   $('head').style.opacity = 1 - part(p,.03,.16); $('head').style.visibility = p > .17 ? 'hidden' : 'visible';
