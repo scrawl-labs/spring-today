@@ -9,6 +9,7 @@ $$('[data-apply]').forEach(a => {
 
 const still = matchMedia('(prefers-reduced-motion:reduce)').matches;
 if (!still) document.documentElement.classList.add('move');
+const upright = matchMedia('(max-aspect-ratio:3/2)');
 const clamp = v => Math.min(1, Math.max(0, v));
 const part = (p,a,b) => { const t = clamp((p-a)/(b-a)); return t*t*(3-2*t); };           // 구간 진행률 + 부드러운 가감속
 const mix = (a,b,t) => a + (b-a)*t;
@@ -30,14 +31,22 @@ const draw = () => {
   document.querySelector('header').classList.toggle('away', y > 120 && y > last); last = y;
   if (still) return;
   // 1. 사진: 카드 → 전체 화면 → 다시 카드
-  const p = prog($('hero')), open = part(p,0,.3), shut = part(p,.72,1), s = $('shot').style;
-  const top = mix(mix($('head').offsetTop + $('head').offsetHeight + (m?40:76),0,open), innerHeight*.14, shut), side = mix(mix(m?16:24,0,open), innerWidth*(m?.05:.11), shut), bot = mix(0, innerHeight*.14, shut);
-  s.clipPath = `inset(${top}px ${side}px ${bot}px round ${mix(mix(m?32:40,0,open),m?36:56,shut)}px)`;
-  const img = $('shot').querySelector('img'), tall = innerWidth <= innerHeight*1.5, ih = Math.max(innerHeight, innerWidth*(tall?2:.639)); // 처음에는 두 사람이 카드 안에 보이도록 사진을 내림
-  const drop = Math.max(0, $('head').offsetTop + $('head').offsetHeight + (m?60:104) - (innerHeight-ih)/2 - ih*(tall?.47:.17));
-  img.style.transform = `translateY(${mix(drop,0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
+  const p = prog($('hero')), s = $('shot').style, img = $('shot').querySelector('img'), t = $('t2').style, h = $('head').offsetTop + $('head').offsetHeight;
+  if (upright.matches) {
+    // 세로 화면: 사진이 화면 폭까지만 커지고, 문구는 사진 아래에 나타남
+    const e = part(p,0,.45), sh = $('shot').offsetHeight, end = Math.max(64, (innerHeight - sh - 36 - $('t2').offsetHeight) / 2);
+    s.clipPath = ''; img.style.transform = ''; s.setProperty('--d', 0);
+    s.transform = `translateY(${mix(h + (m?40:76), end, e)}px) scale(${mix((innerWidth-32)/innerWidth, 1, e)})`; s.borderRadius = mix(32,0,e) + 'px';
+    t.top = end + sh + 36 + 'px'; t.opacity = part(p,.22,.5); t.transform = `translateY(${mix(24,0,part(p,.22,.5))}px)`;
+  } else {
+    const open = part(p,0,.3), shut = part(p,.72,1), top = mix(mix(h+76,0,open), innerHeight*.14, shut), side = mix(mix(24,0,open), innerWidth*.11, shut), bot = mix(0, innerHeight*.14, shut);
+    s.transform = s.borderRadius = t.top = '';
+    s.clipPath = `inset(${top}px ${side}px ${bot}px round ${mix(mix(40,0,open),56,shut)}px)`;
+    const ih = Math.max(innerHeight, innerWidth*.639); // 처음에는 두 사람이 카드 안에 보이도록 사진을 내림
+    img.style.transform = `translateY(${mix(Math.max(0, h + 104 - (innerHeight-ih)/2 - ih*.17),0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
+    t.opacity = part(p,.4,.55); t.transform = `translateY(${mix(40,0,part(p,.4,.55))}px)`;
+  }
   $('head').style.opacity = 1 - part(p,.03,.16); $('head').style.visibility = p > .17 ? 'hidden' : 'visible';
-  $('t2').style.opacity = part(p,.4,.55); $('t2').style.transform = `translateY(${mix(40,0,part(p,.4,.55))}px)`;
   // 2. 두 단어 사이가 벌어지며 사진이 나타남
   const g = part(prog($('or')),.05,.6);
   $('gap').style.setProperty('--g', g); $('or').querySelector('p').style.opacity = part(prog($('or')),.5,.75);
