@@ -2,10 +2,14 @@
 const $ = i => document.getElementById(i), STEPS = window.STEPS, KEY = 'bom-apply', Y0 = 1985, Y1 = 2004;
 const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids.filter(k => k != null)); return n; };
 const uid = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toString(16).padStart(2,'0')).join('');
-let saved = null; try { saved = JSON.parse(sessionStorage.getItem(KEY)); } catch {}
+// 쓰던 내용은 이 기기에 7일 동안만 남기고, 동의 문구가 바뀌었으면 동의부터 다시 받음
+let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); if (saved && !(Date.now() - saved.t < 7 * 864e5)) { saved = null; localStorage.removeItem(KEY); } } catch {}
+if (saved && saved.v !== window.CONSENT_VERSION) { for (const k in saved.a) if (k.startsWith('[')) delete saved.a[k]; saved.step = 0; }
 const S = Object.assign({ id: uid(), at: Date.now(), step: 0, a: {} }, saved), pics = [];
-const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
-const set = (k, v) => { S.a[k] = v; save(); };
+const save = () => { S.t = Date.now(); S.v = window.CONSENT_VERSION; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+const forget = () => { try { localStorage.removeItem(KEY); } catch {} };
+const touch = () => { if (S.sent) { S.id = uid(); S.sent = false; } save(); };   // 보내다 끊긴 뒤 내용을 고치면 새 신청으로 보냄
+const set = (k, v) => { S.a[k] = v; touch(); };
 const boxes = []; let n = 0;
 
 // 질문 그리기
@@ -47,8 +51,8 @@ const field = q => {
   } else if (q.type === 'photo') {
     const i = desc(el('input', { type: 'file', accept: 'image/*', multiple: true })), list = el('ul', { className: 'pics' }), note = el('small'), drop = el('label', { className: 'drop' }, '사진 고르기', note, i);
     const draw = () => { note.textContent = `${pics.length}/2장`; i.disabled = pics.length > 1; drop.classList.toggle('full', i.disabled);
-      list.replaceChildren(...pics.map((p, x) => el('li', {}, el('img', { src: p, alt: `고른 사진 ${x+1}` }), el('button', { type: 'button', textContent: '×', ariaLabel: `사진 ${x+1} 빼기`, onclick: () => { pics.splice(x,1); draw(); i.focus(); } })))); };
-    const add = async files => { clear(); for (const f of files) { if (pics.length > 1) { err.textContent = '사진은 2장까지 올릴 수 있어요.'; break; } note.textContent = '사진을 준비하고 있어요'; try { const p = await shrink(f); if (pics.length < 2) pics.push(p); } catch { err.textContent = '이 파일은 열 수 없어요. JPG나 PNG 사진으로 다시 골라주세요.'; } } draw(); };
+      list.replaceChildren(...pics.map((p, x) => el('li', {}, el('img', { src: p, alt: `고른 사진 ${x+1}` }), el('button', { type: 'button', textContent: '×', ariaLabel: `사진 ${x+1} 빼기`, onclick: () => { pics.splice(x,1); touch(); draw(); i.focus(); } })))); };
+    const add = async files => { clear(); for (const f of files) { if (pics.length > 1) { err.textContent = '사진은 2장까지 올릴 수 있어요.'; break; } note.textContent = '사진을 준비하고 있어요'; try { const p = await shrink(f); if (pics.length < 2) { pics.push(p); touch(); } } catch { err.textContent = '이 파일은 열 수 없어요. JPG나 PNG 사진으로 다시 골라주세요.'; } } draw(); };
     i.onchange = async () => { const f = [...i.files]; i.value = ''; await add(f); };
     drop.ondragover = e => { e.preventDefault(); drop.classList.add('over'); }; drop.ondragleave = () => drop.classList.remove('over');
     drop.ondrop = e => { e.preventDefault(); drop.classList.remove('over'); add([...e.dataTransfer.files]); };
@@ -97,10 +101,10 @@ $('form').onsubmit = e => { e.preventDefault(); if (!valid(S.step)) return;
   $('err').textContent = ''; $('ask').showModal(); };
 $('no').onclick = () => $('ask').close();
 $('ask').oncancel = e => { if (sending) e.preventDefault(); };
-const finish = fake => { finished = true; try { sessionStorage.removeItem(KEY); } catch {} $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; document.querySelector('.bar i').style.width = '100%'; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
+const finish = fake => { finished = true; forget(); $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; document.querySelector('.bar i').style.width = '100%'; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
 $('yes').onclick = async () => {
   if (sending) return; if (!window.API_URL) return finish(true);
-  sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = '';
+  S.sent = true; save(); sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = '';
   try {
     const r = await fetch(window.API_URL, { method: 'POST', signal: AbortSignal.timeout(90000), body: JSON.stringify({ id: S.id, sec: Math.round((Date.now()-S.at)/1000), site: $('form').website.value, consent: window.CONSENT_VERSION, answers: S.a, photos: pics.map(p => p.split(',')[1]) }) });
     const d = await r.json(); if (!d.ok) throw new Error(d.message || ''); finish(false);
@@ -108,4 +112,6 @@ $('yes').onclick = async () => {
   finally { sending = false; $('yes').disabled = $('no').disabled = false; $('yes').textContent = '제출'; }
 };
 S.step = Math.min(S.step, STEPS.length-1); try { history.replaceState({ i: S.step }, ''); } catch {} show(S.step);
+if (saved && Object.keys(saved.a).length) $('kept').hidden = false;
+$('fresh').onclick = () => { if ($('sure').hidden) { $('sure').hidden = false; $('fresh').textContent = '네, 지울게요'; return; } finished = true; forget(); location.reload(); };
 }
