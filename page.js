@@ -31,10 +31,10 @@ const draw = () => {
   if (still) return;
   // 1. 사진: 카드 → 전체 화면 → 다시 카드
   const p = prog($('hero')), open = part(p,0,.3), shut = part(p,.72,1), s = $('shot').style;
-  const top = mix(mix($('head').offsetTop + $('head').offsetHeight + 36,0,open), innerHeight*.14, shut), side = mix(mix(m?16:24,0,open), innerWidth*(m?.05:.11), shut), bot = mix(0, innerHeight*.14, shut);
+  const top = mix(mix($('head').offsetTop + $('head').offsetHeight + (m?40:76),0,open), innerHeight*.14, shut), side = mix(mix(m?16:24,0,open), innerWidth*(m?.05:.11), shut), bot = mix(0, innerHeight*.14, shut);
   s.clipPath = `inset(${top}px ${side}px ${bot}px round ${mix(mix(m?32:40,0,open),m?36:56,shut)}px)`;
   const img = $('shot').querySelector('img'), tall = innerWidth <= innerHeight*1.5, ih = Math.max(innerHeight, innerWidth*(tall?2:.639)); // 처음에는 두 사람이 카드 안에 보이도록 사진을 내림
-  const drop = Math.max(0, $('head').offsetTop + $('head').offsetHeight + (tall?56:64) - (innerHeight-ih)/2 - ih*(tall?.47:.17));
+  const drop = Math.max(0, $('head').offsetTop + $('head').offsetHeight + (m?60:104) - (innerHeight-ih)/2 - ih*(tall?.47:.17));
   img.style.transform = `translateY(${mix(drop,0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
   $('head').style.opacity = 1 - part(p,.03,.16); $('head').style.visibility = p > .17 ? 'hidden' : 'visible';
   $('t2').style.opacity = part(p,.4,.55); $('t2').style.transform = `translateY(${mix(40,0,part(p,.4,.55))}px)`;
