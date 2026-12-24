@@ -24,6 +24,10 @@ steps.forEach((s,i) => s.firstElementChild.addEventListener('click', () => {
   const h = $('how'); scrollTo({top: h.offsetTop + (h.offsetHeight-innerHeight) * (i+.5)/steps.length, behavior:'smooth'});
 }));
 
+const art = $('art'), bloom = () => { art.poster = 'img/spring.jpg'; };                      // 자동 재생이 안 되면 꽃 핀 장면만 보여줌
+const run = on => { if (on && art.paused) art.play().catch(e => { if (e.name === 'NotAllowedError') bloom(); }); else if (!on && !art.paused) art.pause(); };
+if (still) bloom(); else run(true);
+
 let last = scrollY, queued = false;
 const draw = () => {
   queued = false;
@@ -46,7 +50,7 @@ const draw = () => {
     img.style.transform = `translateY(${mix(Math.max(0, h + 88 - (innerHeight-ih)/2 - ih*.17),0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
     t.opacity = part(p,.4,.55); t.transform = `translateY(${mix(40,0,part(p,.4,.55))}px)`;
   }
-  $('head').style.opacity = 1 - part(p,.03,.16); $('head').style.visibility = p > .17 ? 'hidden' : 'visible';
+  $('head').style.opacity = 1 - part(p,.03,.16); $('head').style.visibility = p > .17 ? 'hidden' : 'visible'; if (run.off !== (p > .17)) { run.off = p > .17; run(!run.off); }
   // 2. 두 단어 사이가 벌어지며 사진이 나타남
   const g = part(prog($('or')),.05,.6);
   $('gap').style.setProperty('--g', g); $('or').querySelector('p').style.opacity = part(prog($('or')),.5,.75);
