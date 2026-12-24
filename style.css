@@ -38,7 +38,7 @@ h1,h2{letter-spacing:-.035em}
 #gap{--g:1;width:calc(12px + var(--g)*clamp(120px,24vw,300px));height:calc(var(--g)*100%);margin:0 calc(var(--g)*clamp(12px,3vw,40px));border-radius:clamp(28px,4vw,52px);overflow:hidden;flex:none}
 .or p{font-size:clamp(20px,2.2vw,28px);font-weight:600;color:var(--ink);margin-top:36px}
 /* 3 */
-.how{padding:80px 0;overflow-x:clip}.move .how{height:420vh;padding:0}.move .how .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.how{padding:80px 0;overflow-x:clip}.move .how{height:520vh;padding:0}.move .how .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
 .how .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .how h2{margin-bottom:36px}.step{border-top:1px solid var(--line)}.step:last-child{border-bottom:1px solid var(--line)}
 .step button{display:block;width:100%;border:0;background:none;text-align:left;padding:18px 0;font-size:20px;font-weight:700;color:#8d939d;cursor:pointer;transition:color .3s}.step.on button{color:var(--ink);padding-bottom:8px}
@@ -47,10 +47,16 @@ h1,h2{letter-spacing:-.035em}
 .phone{position:relative;width:300px;height:610px;border-radius:50px;background:#fff;border:9px solid #17191d;box-shadow:0 0 0 2px #a9adb5,7px 5px 0 2px #c9ccd3,40px 60px 70px #1f3f6838;transform:rotate(7deg);overflow:hidden}
 .st{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:14px;font-weight:700}.st i{width:24px;height:11px;border-radius:3px;background:var(--ink)}
 .scr{position:absolute;inset:48px 0 0;padding:18px 20px 20px;opacity:0;transform:translateY(22px);transition:opacity .35s,transform .45s;display:flex;flex-direction:column}.scr.on{opacity:1;transform:none}
-.scr h3{font-size:22px;line-height:1.38;margin-bottom:18px}.scr img{height:270px;border-radius:22px;margin-bottom:16px}.scr small{font-size:14px;color:var(--mid)}
+.scr h3{font-size:22px;line-height:1.38;margin-bottom:18px}.scr img{height:206px;border-radius:14px;margin-bottom:14px}.scr small{font-size:14px;color:var(--mid)}
 .cta{margin-top:auto;background:var(--btn);color:#fff;border-radius:16px;text-align:center;font-weight:700;padding:14px}
 .row{display:flex;justify-content:space-between;padding:15px 16px;margin-bottom:8px;border-radius:16px;background:var(--gray)}.row em{font-style:normal;font-weight:700;color:var(--pt)}.row.off b{color:#7a808a;font-weight:500}
 .done{margin:auto;text-align:center;font-size:20px}.done svg{width:76px;display:block;margin:0 auto 14px}
+.scr .logo{font-size:17px;margin-bottom:12px}.scr .count{display:flex;align-items:center;gap:12px;margin-bottom:12px;font-size:11px;font-weight:600;color:var(--pt)}.scr .count::before,.scr .count::after{content:"";flex:1;height:1px;background:var(--line)}.scr .count span{background:#e6ecf4;border-radius:6px;padding:2px 9px}
+.scr h3{font-size:19px;margin-bottom:8px}.scr .big{font-size:23px;margin:22px 0 8px}.scr p{font-size:14px;line-height:1.55}.scr label{font-size:14px;font-weight:600;margin-top:16px}
+.in{margin-top:7px;padding:9px 13px;border:1px solid #aeb3bc;border-radius:10px;font-size:14px}
+.os{display:grid;grid-template-columns:1fr 1fr;gap:12px 8px;margin-top:12px}.os.one{grid-template-columns:1fr}.o{display:flex;align-items:center;gap:8px;font-style:normal;font-size:14px}.o::before{content:"";width:20px;height:20px;border:1px solid #aeb3bc;border-radius:50%}.o.on::before{border:6px solid var(--pt)}
+.nv{display:flex;gap:8px;margin-top:auto}.nv b{flex:1;padding:11px;border:1px solid #aeb3bc;border-radius:12px;text-align:center;font-size:15px;font-weight:600}.nv b:last-child{background:var(--btn);border-color:var(--btn);color:#fff}
+.scr dl{margin:18px 0 0;padding:14px 16px;border-radius:12px;background:var(--gray);font-size:14px}.scr dt{font-weight:600}.scr dd{margin:4px 0 0;color:#4d535c}.chat dl{margin:0 0 10px}
 .chat p{align-self:flex-start;background:var(--gray);color:var(--ink);border-radius:20px 20px 20px 5px;padding:11px 15px;margin-bottom:10px;max-width:88%;font-size:15px;line-height:1.45}.chat .me{align-self:flex-end;background:var(--pt);color:#fff;border-radius:20px 20px 5px}
 img[src*=person]{object-position:42% 50%}.man{object-position:6% 50%}.pair{object-position:69% 50%}
 /* 4 */
