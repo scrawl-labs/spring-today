@@ -23,7 +23,7 @@ h1,h2{letter-spacing:-.035em}
 .move .hero{height:320vh}.move .hero .pin{position:sticky;top:0;height:100vh;height:100svh;padding:64px 0 0;overflow:hidden}
 .move .shot{will-change:transform;position:absolute;inset:0;height:auto;margin:0;border-radius:0;clip-path:inset(56vh 24px 0 round 40px)}
 .move .t2{position:absolute;inset:14% 24px 46%;padding:0;color:#fff;opacity:0;pointer-events:none;display:flex;flex-direction:column;justify-content:center;text-align:center}.t2 h2{margin-bottom:18px}.move .t2 p{color:#fff}
-@media(min-aspect-ratio:3/2){.move .head{position:absolute;inset:0;padding:0;font-size:min(3.3vw,64px)}.move .head span{position:absolute;top:var(--y);white-space:nowrap}.move .head span:first-child{right:var(--x)}.move .head span:last-child{left:var(--x)}}
+@media(min-aspect-ratio:3/2){.move .head{position:absolute;inset:0;padding:0;font-size:min(3.6vw,72px)}.move .head span{position:absolute;top:var(--y);white-space:nowrap}.move .head span:first-child{right:var(--x)}.move .head span:last-child{left:var(--x)}}
 .move .act{position:absolute;inset:0 0 auto}@media(max-aspect-ratio:3/2){.act{padding:24px 12px 0}}
 @media(max-aspect-ratio:3/2){.shot{height:min(78.1vw,60vh)}.move .hero{height:200vh}.move .shot{inset:0 0 auto;height:min(78.1vw,60vh);clip-path:none;transform-origin:top}.move .t2{inset:auto 24px;color:var(--ink)}.move .t2 p{color:var(--mid)}}
 .rule{padding:clamp(90px,12vw,170px) 0 0}.rule .w{display:grid;grid-template-columns:1fr 1.5fr;gap:40px}
