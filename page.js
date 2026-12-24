@@ -24,33 +24,33 @@ steps.forEach((s,i) => s.firstElementChild.addEventListener('click', () => {
   const h = $('how'); scrollTo({top: h.offsetTop + (h.offsetHeight-innerHeight) * (i+.5)/steps.length, behavior:'smooth'});
 }));
 
-const art = $('art'), bloom = () => { art.poster = 'img/spring.jpg'; };                      // 자동 재생이 안 되면 꽃 핀 장면만 보여줌
-const run = on => { if (on && art.paused) art.play().catch(e => { if (e.name === 'NotAllowedError') bloom(); }); else if (!on && !art.paused) art.pause(); };
-if (still) bloom(); else run(true);
-
 let last = scrollY, queued = false;
 const draw = () => {
   queued = false;
-  const y = scrollY, m = innerWidth < 800;
+  const y = scrollY;
   document.querySelector('header').classList.toggle('away', y > 120 && y > last); last = y;
   if (still) return;
   // 1. 사진: 카드 → 전체 화면 → 다시 카드
-  const p = prog($('hero')), s = $('shot').style, img = $('shot').querySelector('img'), t = $('t2').style, h = $('head').offsetTop + $('head').offsetHeight;
+  const p = prog($('hero')), s = $('shot').style, img = $('shot').querySelector('img'), t = $('t2').style, W = innerWidth, H = innerHeight, head = $('head'), cta = $('cta'), [l,r] = head.children, out = part(p,.02,.16);
   if (upright.matches) {
     // 세로 화면: 사진이 화면 폭까지만 커지고, 문구는 사진 아래에 나타남
-    const e = part(p,0,.45), sh = $('shot').offsetHeight, end = Math.max(64, (innerHeight - sh - 36 - $('t2').offsetHeight) / 2);
-    s.clipPath = ''; img.style.transform = ''; s.setProperty('--d', 0);
-    s.transform = `translateY(${mix(h + (m?36:60), end, e)}px) scale(${mix((innerWidth-32)/innerWidth, 1, e)})`; s.borderRadius = mix(32,0,e) + 'px';
+    const e = part(p,0,.45), sh = $('shot').offsetHeight, y0 = head.offsetTop + head.offsetHeight + 24, k = Math.min((W-32)/W, (H - y0 - cta.offsetHeight - 16) / sh), end = Math.max(64, (H - sh - 36 - $('t2').offsetHeight) / 2);
+    s.clipPath = img.style.transform = l.style.transform = r.style.transform = ''; s.setProperty('--d', 0);
+    s.transform = `translateY(${mix(y0,end,e)}px) scale(${mix(k,1,e)})`; s.borderRadius = mix(32,0,e) + 'px';
+    cta.style.top = y0 + sh*k + 'px';
     t.top = end + sh + 36 + 'px'; t.opacity = part(p,.22,.5); t.transform = `translateY(${mix(24,0,part(p,.22,.5))}px)`;
   } else {
-    const open = part(p,0,.3), shut = part(p,.72,1), top = mix(mix(h+60,0,open), innerHeight*.14, shut), side = mix(mix(24,0,open), innerWidth*.11, shut), bot = mix(0, innerHeight*.14, shut);
-    s.transform = s.borderRadius = t.top = '';
-    s.clipPath = `inset(${top}px ${side}px ${bot}px round ${mix(mix(40,0,open),56,shut)}px)`;
-    const ih = Math.max(innerHeight, innerWidth*.639); // 처음에는 두 사람이 카드 안에 보이도록 사진을 내림
-    img.style.transform = `translateY(${mix(Math.max(0, h + 88 - (innerHeight-ih)/2 - ih*.17),0,open)}px)`; s.setProperty('--d', part(p,.32,.5));
+    // 가로 화면: 제목이 양옆으로 밀려나며 가운데 카드가 화면을 채우고, 끝에서 다시 작아짐
+    const open = part(p,0,.3), shut = part(p,.72,1), cw = W*.33, ch = cw*1.24*H/W, cy = 64 + (H-64-cta.offsetHeight-ch)*.5 + ch/2;
+    const vert = mix(mix((H-ch)/2,0,open), H*.14, shut), side = mix(mix((W-cw)/2,0,open), W*.11, shut);
+    s.borderRadius = t.top = '';
+    s.clipPath = `inset(${vert}px ${side}px round ${mix(mix(32,0,open),56,shut)}px)`; s.transform = `translateY(${(cy-H/2)*(1-open)}px)`;
+    img.style.transform = `scale(${mix(cw*1.24/W,1,open)})`; s.setProperty('--d', part(p,.32,.5));
+    head.style.setProperty('--x', W/2 + cw/2 + W*.03 + 'px'); head.style.setProperty('--y', `calc(${cy}px - .64em)`);
+    l.style.transform = `translateX(${-W*.2*out}px)`; r.style.transform = `translateX(${W*.2*out}px)`; cta.style.top = cy + ch/2 + 'px';
     t.opacity = part(p,.4,.55); t.transform = `translateY(${mix(40,0,part(p,.4,.55))}px)`;
   }
-  $('head').style.opacity = 1 - part(p,.03,.16); $('head').style.visibility = p > .17 ? 'hidden' : 'visible'; if (run.off !== (p > .17)) { run.off = p > .17; run(!run.off); }
+  for (const e of [head, cta]) { e.style.opacity = 1 - out; e.style.visibility = out === 1 ? 'hidden' : 'visible'; }
   // 2. 두 단어 사이가 벌어지며 사진이 나타남
   const g = part(prog($('or')),.05,.6);
   $('gap').style.setProperty('--g', g); $('or').querySelector('p').style.opacity = part(prog($('or')),.5,.75);
