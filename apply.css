@@ -1,11 +1,10 @@
 .ap{--red:#c0322b;--edge:#aeb3bc}
 .ap main{width:min(508px,100% - 40px);margin:auto;padding:44px 0 120px}
 .ap [hidden]{display:none!important}
-.bar{position:fixed;inset:0 0 auto;height:6px;background:var(--gray);z-index:5}.bar i{display:block;height:100%;width:0;background:var(--pt);border-radius:0 4px 4px 0;transition:width .3s}
 .ap h1{font-size:34px;line-height:1.35;margin:44px 0 16px}.ap h1:focus,.step-h h2:focus{outline:0}
-#intro p+p,#done p+p{margin-top:10px}#intro+#steps .step-h{margin-top:44px}
-.step-h{margin-top:36px;padding-bottom:26px;border-bottom:1px solid var(--line)}.step-h h2{font-size:24px}.step-h p{margin-top:8px;font-size:15px}
-.count{display:flex;align-items:center;gap:16px;margin-bottom:18px;font-size:13px;font-weight:600;color:var(--pt);font-variant-numeric:tabular-nums}.count::before,.count::after{content:"";flex:1;height:1px;background:var(--line)}.count span{background:#e6ecf4;border-radius:7px;padding:3px 10px}
+#intro p+p,#done p+p{margin-top:10px}
+.step-h{margin-top:56px}.step-h h2{font-size:28px;letter-spacing:-.03em}.step-h p{margin-top:10px;font-size:16px}
+.count{display:flex;gap:11px;margin-bottom:24px}.count span{position:absolute;opacity:0;pointer-events:none}.count svg{width:21px;height:21px}.count circle{fill:#eceef2}.count path{fill:#9fb0c6}.count .now path{fill:var(--pt)}
 .q{border:0;padding:0;margin:38px 0 0}.q legend,.q>label.t{display:block;padding:0;font-size:17px;font-weight:600;line-height:1.5}
 .chip{display:inline-block;margin:0;font-size:12px;font-weight:500;color:var(--mid);background:var(--gray);border-radius:99px;padding:2px 9px;vertical-align:2px}
 .help{font-size:14px;margin-top:4px}

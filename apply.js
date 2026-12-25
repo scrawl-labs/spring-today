@@ -79,15 +79,17 @@ const shrink = async file => {
   } finally { URL.revokeObjectURL(url); }
 };
 
+// 단계가 넘어갈수록 달이 차서 마지막에 보름달이 됨
+const moons = at => STEPS.map((_, j) => { const n = STEPS.length, k = j + 1, x = 11 * Math.abs(1 - 2*k/n);
+  return `<svg viewBox="0 0 24 24"${j === at ? ' class="now"' : ''} aria-hidden="true"><circle cx="12" cy="12" r="11"/>${j > at ? '' : `<path d="${k === n ? 'M12 1a11 11 0 1 1 0 22a11 11 0 1 1 0-22Z' : `M12 1A11 11 0 0 1 12 23A${x.toFixed(2)} 11 0 0 ${2*k < n ? 0 : 1} 12 1Z`}"/>`}</svg>`; }).join('');
 const pages = STEPS.map((s, i) => {
   const h = el('h2', { textContent: s.title, tabIndex: -1 }), fs = s.items.map(field);
-  const sec = el('section', { hidden: true }, el('div', { className: 'step-h' }, el('div', { className: 'count' }, el('span', { textContent: `${i+1} / ${STEPS.length}` })), h, s.desc ? el('p', { textContent: s.desc }) : null), ...fs.map(f => f.box));
+  const sec = el('section', { hidden: true }, el('div', { className: 'step-h' }, el('div', { className: 'count', innerHTML: `<span>${i+1} / ${STEPS.length}</span>` + moons(i) }), h, s.desc ? el('p', { textContent: s.desc }) : null), ...fs.map(f => f.box));
   $('steps').append(sec); return { sec, h, fs };
 });
 const show = (i, focus) => {
   S.step = i; save(); pages.forEach((p, x) => p.sec.hidden = x !== i); $('intro').hidden = i > 0; $('prev').hidden = !i;
   $('next').textContent = i === STEPS.length-1 ? '제출하기' : '다음';
-  const p = Math.round((i+1) / STEPS.length * 100), bar = document.querySelector('.bar'); bar.firstElementChild.style.width = p + '%'; bar.setAttribute('aria-valuenow', p);
   if (focus) { scrollTo({ top: 0, behavior: 'instant' }); pages[i].h.focus({ preventScroll: true }); }
 };
 const push = i => { try { history.pushState({ i }, ''); } catch {} };
@@ -101,7 +103,7 @@ $('form').onsubmit = e => { e.preventDefault(); if (!valid(S.step)) return;
   $('err').textContent = ''; $('ask').showModal(); };
 $('no').onclick = () => $('ask').close();
 $('ask').oncancel = e => { if (sending) e.preventDefault(); };
-const finish = fake => { finished = true; forget(); $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; document.querySelector('.bar i').style.width = '100%'; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
+const finish = fake => { finished = true; forget(); $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
 $('yes').onclick = async () => {
   if (sending) return; if (!window.API_URL) return finish(true);
   S.sent = true; save(); sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = '';

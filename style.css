@@ -48,8 +48,8 @@ h1,h2{letter-spacing:-.035em}
 .st{display:flex;justify-content:space-between;align-items:center;padding:14px 24px 0;font-size:14px;font-weight:700}.st i{width:24px;height:11px;border-radius:3px;background:var(--ink)}
 .scr{position:absolute;inset:48px 0 0;padding:18px 20px 20px;opacity:0;transform:translateY(22px);transition:opacity .35s,transform .45s;display:flex;flex-direction:column}.scr.on{opacity:1;transform:none}
 /* 신청 폼 화면: 실제 신청서(apply.css)의 폰 화면을 0.84배로 줄인 것. 신청서를 바꾸면 여기도 맞출 것 */
-.real{zoom:.84;inset:56px 0 0;padding:28px 20px 0}.pb{position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,var(--pt) 43%,var(--gray) 43%)}.fin .pb{background:var(--pt)}
-.real .logo{font-size:25px}.real .count{display:flex;align-items:center;gap:16px;margin:38px 0 18px;font-size:13px;font-weight:600;color:var(--pt)}.real .count::before,.real .count::after{content:"";flex:1;height:1px;background:var(--line)}.real .count span{background:#e6ecf4;border-radius:7px;padding:3px 10px}.real h3{font-size:24px;line-height:1.35;padding-bottom:22px;border-bottom:1px solid var(--line)}
+.real{zoom:.84;inset:56px 0 0;padding:28px 20px 0}
+.real .logo{font-size:25px}.real .count{display:flex;gap:11px;margin:42px 0 24px}.count svg{width:21px;height:21px}.count circle{fill:#eceef2}.count path{fill:#9fb0c6}.count .now path{fill:var(--pt)}.real h3{font-size:27px;line-height:1.35;letter-spacing:-.03em}
 .real label{margin-top:24px;font-size:17px;font-weight:600;line-height:1.5}.must{font-size:12px;font-style:normal;font-weight:500;color:var(--mid);background:var(--gray);border-radius:99px;padding:2px 9px;vertical-align:2px}
 .real p{font-size:14px;margin-top:4px;line-height:1.6}.in{flex:none;margin-top:12px;padding:0 15px;font-size:16px;line-height:48px;border:1px solid #aeb3bc;border-radius:10px}
 .os{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}.o{display:flex;align-items:center;gap:10px;min-height:44px;font-style:normal;font-size:16px}.o::before{content:"";box-sizing:border-box;flex:none;width:24px;height:24px;border:1px solid #aeb3bc;border-radius:50%}.o.on::before{border:7px solid var(--pt)}
