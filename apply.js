@@ -71,11 +71,15 @@ const field = q => {
   boxes.push({ box, check }); return { box, check };
 };
 
-// 사진은 긴 쪽 1280px JPG로 다시 그려서 촬영 위치 같은 정보를 없앰
+// 사진은 핵심이라 긴 쪽 2560px까지 선명하게 받음. 촬영 위치 같은 정보를 없애려고 JPG로 다시 그림
 const shrink = async file => {
   const url = URL.createObjectURL(file), img = new Image();
-  try { img.src = url; await img.decode(); const r = Math.min(1, 1280 / Math.max(img.naturalWidth, img.naturalHeight)), c = el('canvas', { width: Math.round(img.naturalWidth*r), height: Math.round(img.naturalHeight*r) }), x = c.getContext('2d');
-    x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); const d = c.toDataURL('image/jpeg', .82); if (!d.startsWith('data:image/jpeg')) throw 0; return d;
+  try { img.src = url; await img.decode();
+    for (const [max, q] of [[2560, .92], [2560, .85], [2048, .85], [1600, .85]]) {   // 접수 서버가 받는 크기(약 3MB)를 넘을 때만 한 단계씩 낮춤
+      const r = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight)), c = el('canvas', { width: Math.round(img.naturalWidth*r), height: Math.round(img.naturalHeight*r) }), x = c.getContext('2d');
+      x.imageSmoothingQuality = 'high'; x.fillStyle = '#fff'; x.fillRect(0,0,c.width,c.height); x.drawImage(img,0,0,c.width,c.height); const d = c.toDataURL('image/jpeg', q); c.width = c.height = 0;
+      if (!d.startsWith('data:image/jpeg')) throw 0; if (d.length < 3900000 || max === 1600) return d;
+    }
   } finally { URL.revokeObjectURL(url); }
 };
 
@@ -107,7 +111,7 @@ $('ask').oncancel = e => { if (sending) e.preventDefault(); };
 const finish = fake => { finished = true; forget(); $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
 $('yes').onclick = async () => {
   if (sending) return; if (!window.API_URL) return finish(true);
-  S.sent = true; save(); sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = ''; $('ask').classList.add('busy'); $('askt').textContent = '신청서를 보내고 있어요'; $('wait').hidden = false; $('wait').innerHTML = `<div class="count">${moons(STEPS.length-1)}</div><p>사진까지 저장하느라 몇 초 걸려요. 이 화면을 그대로 두고 기다려주세요.</p>`;
+  S.sent = true; save(); sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = ''; $('ask').classList.add('busy'); $('askt').textContent = '신청서를 보내고 있어요'; $('wait').hidden = false; $('wait').innerHTML = `<div class="count">${moons(STEPS.length-1)}</div><p>사진까지 저장하느라 10초쯤 걸릴 수 있어요. 이 화면을 그대로 두고 기다려주세요.</p>`;
   try {
     const r = await fetch(window.API_URL, { method: 'POST', signal: AbortSignal.timeout(90000), body: JSON.stringify({ id: S.id, sec: Math.round((Date.now()-S.at)/1000), site: $('form').website.value, consent: window.CONSENT_VERSION, answers: S.a, photos: pics.map(p => p.split(',')[1]) }) });
     const d = await r.json(); if (!d.ok) throw new Error(d.message || ''); finish(false);
