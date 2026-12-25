@@ -16,7 +16,7 @@ const boxes = []; let n = 0;
 const field = q => {
   const id = 'q' + n++, k = q.t, group = ['one','many','scale','photo','years','agree'].includes(q.type);
   const err = el('p', { className: 'e', id: id + 'e' }), help = q.help && el('p', { className: 'help', id: id + 'h', textContent: q.help });
-  const chip = q.req && !k.startsWith('[') ? el('span', { className: 'chip', textContent: '필수' }) : null;
+  const chip = !q.req && !k.startsWith('[') ? el('span', { className: 'chip', textContent: '선택' }) : null;
   const box = el(group ? 'fieldset' : 'div', { className: 'q' });
   const title = el(group ? 'legend' : 'label', { className: 't' }, k + ' ', chip); if (!group) title.htmlFor = id;
   box.append(title); if (help) box.append(help);
