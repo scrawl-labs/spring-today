@@ -35,3 +35,6 @@
 .nav.one{grid-template-columns:1fr;margin-top:28px}.no{margin-top:28px;border:0}.no summary{padding:8px 0!important;font-size:15px;color:var(--mid)}.no p{font-size:15px;padding:4px 0 0}#start>p+p,#num>p+p,#bad p{margin-top:10px}
 #to,.spam{color:var(--ink);overflow-wrap:anywhere}
 #kept{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:28px;padding:14px 18px;background:#eef2f7;border-radius:12px}#kept p{font-size:14px;color:var(--ink)}#fresh{flex:none;border:0;background:none;min-height:44px;padding:0;font-size:14px;font-weight:600;color:var(--pt);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#ask.busy :is(.nav,h2+p){display:none}#wait .count{margin:22px 0 18px}#wait path{fill:var(--pt);animation:fill 2.1s infinite}
+#wait svg:nth-child(2) path{animation-delay:.2s}#wait svg:nth-child(3) path{animation-delay:.4s}#wait svg:nth-child(4) path{animation-delay:.6s}#wait svg:nth-child(5) path{animation-delay:.8s}#wait svg:nth-child(6) path{animation-delay:1s}#wait svg:nth-child(7) path{animation-delay:1.2s}
+@keyframes fill{0%,75%,to{opacity:.15}25%,50%{opacity:1}}@media(prefers-reduced-motion:reduce){#wait path{animation:none}}
