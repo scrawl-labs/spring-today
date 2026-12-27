@@ -57,7 +57,7 @@ h1,h2{letter-spacing:-.035em}
 /* 카카오톡 화면 */
 .chat h3{font-size:25px;line-height:1.38;margin-bottom:18px}.chat h3 small{margin-left:10px;font-weight:500;font-size:17px;color:var(--mid)}.chat img{width:88%;height:215px;border-radius:18px;margin-bottom:13px}
 .chat p{align-self:flex-start;max-width:88%;margin-bottom:13px;padding:14px 20px;font-size:18px;line-height:1.55;font-weight:500;background:var(--gray);color:#30353d;border-radius:26px 26px 26px 6px}.chat .me{align-self:flex-end;background:var(--pt);color:#fff;border-radius:26px 26px 6px}
-.chat dl{margin:0 0 13px;padding:18px 21px;border-radius:16px;background:var(--gray);font-size:18px;font-weight:500}.chat dt{font-weight:600}.chat dd{margin:5px 0 0;color:#30353d}
+.chat dl{margin:0 0 13px;padding:18px 21px;border-radius:16px;background:var(--gray);font-size:18px;font-weight:500}.chat .why{font-size:16px;padding:15px 19px}.why dd+dt{margin-top:10px}.chat:has(.why) img{height:118px}.chat dt{font-weight:600}.chat dd{margin:5px 0 0;color:#30353d}
 img[src*=person]{object-position:42% 50%}.man{object-position:6% 50%}.pair{object-position:69% 50%}
 /* 4 */
 .week{padding:clamp(90px,12vw,170px) 0}.week h2{margin-bottom:12px}
