@@ -6,6 +6,7 @@ const uid = () => [...crypto.getRandomValues(new Uint8Array(16))].map(b => b.toS
 let saved = null; try { saved = JSON.parse(localStorage.getItem(KEY)); if (saved && !(Date.now() - saved.t < 7 * 864e5)) { saved = null; localStorage.removeItem(KEY); } } catch {}
 if (saved && saved.v !== window.CONSENT_VERSION) { for (const k in saved.a) if (k.startsWith('[')) delete saved.a[k]; saved.step = 0; }
 const S = Object.assign({ id: uid(), at: Date.now(), step: 0, a: {} }, saved), pics = [];
+delete S.a['만남'];   // 없앤 질문
 const save = () => { S.t = Date.now(); S.v = window.CONSENT_VERSION; try { localStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
 const forget = () => { try { localStorage.removeItem(KEY); } catch {} };
 const touch = () => { if (S.sent) { S.id = uid(); S.sent = false; } save(); };   // 보내다 끊긴 뒤 내용을 고치면 새 신청으로 보냄
@@ -18,7 +19,7 @@ const field = q => {
   const err = el('p', { className: 'e', id: id + 'e' }), help = q.help && el('p', { className: 'help', id: id + 'h', textContent: q.help });
   const chip = !q.req && !k.startsWith('[') ? el('span', { className: 'chip', textContent: '선택' }) : null;
   const box = el(group ? 'fieldset' : 'div', { className: 'q' });
-  const title = el(group ? 'legend' : 'label', { className: 't' }, k + ' ', chip); if (!group) title.htmlFor = id;
+  const title = el(group ? 'legend' : 'label', { className: 't' }, (q.show || k) + ' ', chip); if (!group) title.htmlFor = id;
   box.append(title); if (help) box.append(help);
   const desc = c => { c.setAttribute('aria-describedby', [help && help.id, err.id].filter(Boolean).join(' ')); return c; };
   const clear = () => { err.textContent = ''; box.classList.remove('bad'); };
@@ -39,6 +40,7 @@ const field = q => {
     const v = q.label || '동의해요'; box.append(el('label', { className: 'agree' }, pick('checkbox', v, !!S.a[k], i => set(k, i.checked ? v : '')), v));
   } else if (q.type === 'one') { box.append(el('div', { className: 'opts' }, ...q.opt.map(o => el('label', {}, pick('radio', o, S.a[k] === o, () => set(k, o)), o))));
   } else if (q.type === 'many') {
+    if (S.a[k]) S.a[k] = S.a[k].filter(v => q.opt.includes(v));   // 예전에 쓰던 신청서에 남은, 없어진 보기 빼기
     const all = q.opt.map(o => pick('checkbox', o, (S.a[k] || []).includes(o), i => {
       if (i.checked && q.none) all.forEach(x => { if (x !== i && (i.value === q.none || x.value === q.none)) x.checked = false; });
       if (all.filter(x => x.checked).length > q.most) { i.checked = false; err.textContent = q.most + '개까지만 고를 수 있어요.'; }
