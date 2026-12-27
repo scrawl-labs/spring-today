@@ -64,6 +64,7 @@ const field = q => {
     if (q.type === 'photo') m = pics.length ? '' : '사진을 1장 이상 올려주세요.';
     else if (q.type === 'years') { const [a, b] = q.keys.map(x => +S.a[x]); m = !a || !b ? '두 칸을 모두 골라주세요.' : a > b ? '앞 칸이 더 이른 해가 되도록 골라주세요.' : ''; }
     else if (q.req && (!text || !String(text).length)) m = q.type === 'agree' ? '확인하고 체크해주세요.' : ['one','many','scale','year'].includes(q.type) ? '하나를 골라주세요.' : '내용을 적어주세요.';
+    else if (q.type === 'one' && q.req && !q.opt.includes(v)) m = '하나를 골라주세요.';   // 저장해둔 답이 지금 보기에 없을 때
     else if (q.type === 'phone' && !/^01\d-\d{3,4}-\d{4}$/.test(text)) m = '번호를 다시 확인해주세요. 예: 010-1234-5678';
     else if (q.type === 'height' && !(+text >= 130 && +text <= 220)) m = '숫자로 적어주세요. 예: 172';
     err.textContent = m; box.classList.toggle('bad', !!m); return !m;
