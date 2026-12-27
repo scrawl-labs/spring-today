@@ -38,7 +38,7 @@ h1,h2{letter-spacing:-.035em}
 #gap{--g:1;width:calc(12px + var(--g)*clamp(120px,24vw,300px));height:calc(var(--g)*100%);margin:0 calc(var(--g)*clamp(12px,3vw,40px));border-radius:clamp(28px,4vw,52px);overflow:hidden;flex:none}
 .or p{font-size:clamp(20px,2.2vw,28px);font-weight:600;color:var(--ink);margin-top:36px}
 /* 3 */
-.how{padding:80px 0;overflow-x:clip}.move .how{height:520vh;padding:0}.move .how .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
+.how{padding:80px 0;overflow-x:clip}.move .how{height:620vh;padding:0}.move .how .pin{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;overflow:hidden}
 .how .w{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
 .how h2{margin-bottom:36px}.step{border-top:1px solid var(--line)}.step:last-child{border-bottom:1px solid var(--line)}
 .step button{display:block;width:100%;border:0;background:none;text-align:left;padding:18px 0;font-size:20px;font-weight:700;color:#8d939d;cursor:pointer;transition:color .3s}.step.on button{color:var(--ink);padding-bottom:8px}
@@ -53,7 +53,7 @@ h1,h2{letter-spacing:-.035em}
 .real label{margin-top:24px;font-size:17px;font-weight:600;line-height:1.5}
 .real p{font-size:14px;margin-top:4px;line-height:1.6}.in{flex:none;margin-top:12px;padding:0 15px;font-size:16px;line-height:48px;border:1px solid #aeb3bc;border-radius:10px}
 .os{display:grid;grid-template-columns:1fr 1fr;margin-top:6px}.o{display:flex;align-items:center;gap:10px;min-height:44px;font-style:normal;font-size:16px}.o::before{content:"";box-sizing:border-box;flex:none;width:24px;height:24px;border:1px solid #aeb3bc;border-radius:50%}.o.on::before{border:7px solid var(--pt)}
-.fin h3{font-size:31px;border:0;padding:0;margin:44px 0 16px}.fin p{font-size:16px;margin:0}.fin p+p{margin-top:10px}.hm{align-self:flex-start;margin-top:36px;padding:0 28px;line-height:50px;font-weight:600;border:1px solid #aeb3bc;border-radius:12px}
+.fin h3{font-size:31px;border:0;padding:0;margin:44px 0 16px}.fin p{font-size:16px;margin:0}.fin p+p{margin-top:10px}.hm{align-self:flex-start;margin-top:36px;padding:0 28px;line-height:50px;font-weight:600;border:1px solid #aeb3bc;border-radius:12px}.hm.full{align-self:stretch;text-align:center;background:var(--btn);border-color:var(--btn);color:#fff}
 /* 카카오톡 화면 */
 .chat h3{font-size:25px;line-height:1.38;margin-bottom:18px}.chat h3 small{margin-left:10px;font-weight:500;font-size:17px;color:var(--mid)}.chat img{width:88%;height:215px;border-radius:18px;margin-bottom:13px}
 .chat p{align-self:flex-start;max-width:88%;margin-bottom:13px;padding:14px 20px;font-size:18px;line-height:1.55;font-weight:500;background:var(--gray);color:#30353d;border-radius:26px 26px 26px 6px}.chat .me{align-self:flex-end;background:var(--pt);color:#fff;border-radius:26px 26px 6px}
