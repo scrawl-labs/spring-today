@@ -109,13 +109,13 @@ $('form').onsubmit = e => { e.preventDefault(); if (!valid(S.step)) return;
   $('err').textContent = ''; $('ask').showModal(); };
 $('no').onclick = () => $('ask').close();
 $('ask').oncancel = e => { if (sending) e.preventDefault(); };
-const finish = fake => { finished = true; forget(); $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
+const finish = (fake, key) => { finished = true; const early = fake || /^[0-9a-f]{32}$/.test(key || ''); $('early').hidden = !early; $('home').hidden = early; if (key) $('verify').href = 'verify.html#' + key; forget(); $('ask').close(); $('form').hidden = true; $('done').hidden = false; $('fake').hidden = !fake; scrollTo({ top: 0, behavior: 'instant' }); $('done').firstElementChild.focus(); };
 $('yes').onclick = async () => {
   if (sending) return; if (!window.API_URL) return finish(true);
   S.sent = true; save(); sending = true; $('yes').disabled = $('no').disabled = true; $('yes').textContent = '보내는 중'; $('err').textContent = ''; $('ask').classList.add('busy'); $('askt').textContent = '신청서를 보내고 있어요'; $('wait').hidden = false; $('wait').innerHTML = `<div class="count">${moons(STEPS.length-1)}</div><p>사진까지 저장하느라 10초쯤 걸릴 수 있어요. 이 화면을 그대로 두고 기다려주세요.</p>`;
   try {
     const r = await fetch(window.API_URL, { method: 'POST', signal: AbortSignal.timeout(90000), body: JSON.stringify({ id: S.id, sec: Math.round((Date.now()-S.at)/1000), site: $('form').website.value, consent: window.CONSENT_VERSION, answers: S.a, photos: pics.map(p => p.split(',')[1]) }) });
-    const d = await r.json(); if (!d.ok) throw new Error(d.message || ''); finish(false);
+    const d = await r.json(); if (!d.ok) throw new Error(d.message || ''); finish(false, d.key);
   } catch (e) { $('err').textContent = e.message && /[가-힣]/.test(e.message) ? e.message : '전송이 끝나지 않았어요. 인터넷 연결을 확인하고 다시 눌러주세요. 쓴 내용은 그대로 있어요.'; }
   finally { sending = false; $('ask').classList.remove('busy'); $('askt').textContent = '신청서를 제출할까요?'; $('wait').hidden = true; $('yes').disabled = $('no').disabled = false; $('yes').textContent = '제출'; }
 };
