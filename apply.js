@@ -97,6 +97,7 @@ const pages = STEPS.map((s, i) => {
 const show = (i, focus) => {
   S.step = i; save(); pages.forEach((p, x) => p.sec.hidden = x !== i); $('intro').hidden = i > 0; $('prev').hidden = !i;
   $('next').textContent = i === STEPS.length-1 ? '제출하기' : '다음';
+  for (let n = 0; n <= i; n++) count('s' + (n + 1));   // 이어 쓰는 분도 앞 단계부터 셈
   if (i === STEPS.length-1 && window.API_URL && !show.woke) { show.woke = true; fetch(window.API_URL, { mode: 'no-cors' }).catch(() => {}); }   // 잠든 접수 서버를 미리 깨움. 쓴 내용은 보내지 않음
   if (focus) { scrollTo({ top: 0, behavior: 'instant' }); pages[i].h.focus({ preventScroll: true }); }
 };
