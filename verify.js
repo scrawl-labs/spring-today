@@ -1,5 +1,7 @@
 {
-const $ = i => document.getElementById(i), key = location.hash.slice(1), demo = !window.API_URL;
+let key = location.hash.slice(1);
+try { if (key) { sessionStorage.setItem('bom-key', key); history.replaceState(null, '', location.pathname); } else key = sessionStorage.getItem('bom-key') || ''; } catch {}   // 개인 열쇠가 주소에 남아 방문 분석으로 넘어가지 않게 바로 지움. 새로고침해도 이 탭에서는 이어짐
+const $ = i => document.getElementById(i), demo = !window.API_URL;
 const show = id => { ['start','num','done','bad'].forEach(x => $(x).hidden = x !== id); scrollTo({ top: 0, behavior: 'instant' }); $(id).querySelector('h1').focus({ preventScroll: true }); };
 const post = async d => {
   if (demo) return { ok: true, done: d.type === 'verify' };
