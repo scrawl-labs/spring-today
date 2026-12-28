@@ -7,7 +7,7 @@
 .count{display:flex;gap:11px;margin-bottom:24px}.count span{position:absolute;opacity:0;pointer-events:none}.count svg{width:21px;height:21px}.count circle{fill:#eceef2}.count path{fill:#9fb0c6}.count .now path{fill:var(--pt)}
 .q{border:0;padding:0;margin:38px 0 0}.q legend,.q>label.t{display:block;padding:0;font-size:17px;font-weight:600;line-height:1.5}
 .chip{display:inline-block;margin:0;font-size:12px;font-weight:500;color:var(--mid);background:var(--gray);border-radius:99px;padding:2px 9px;vertical-align:2px}
-.help{font-size:14px;margin-top:4px}
+.help{font-size:14px;margin-top:4px;white-space:pre-line}
 .ap input[type=text],.ap input[type=tel],.ap select,.ap textarea{display:block;width:100%;height:50px;margin-top:12px;padding:0 15px;font:inherit;letter-spacing:inherit;color:inherit;background:#fff;border:1px solid var(--edge);border-radius:10px;appearance:none}
 .ap textarea{height:auto;min-height:124px;padding:13px 15px;resize:vertical;field-sizing:content}
 .ap select{background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none' stroke='%236b717b' stroke-width='1.8'%3E%3Cpath d='m1 1 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 16px center;padding-right:40px}
